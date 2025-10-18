@@ -1,0 +1,26 @@
+[
+  {
+    "email": "zmurd24@freeuni.edu.ge",
+    "nickname": "zukagamer",
+    "trialAvailable": true,
+    "trialUsed": true
+  },
+  {
+    "email": "smurd24@freeuni.edu.ge",
+    "nickname": "salome",
+    "trialAvailable": true,
+    "trialUsed": false
+  },
+  {
+    "email": "ltaso24@freeuni.edu.ge",
+    "nickname": "taso",
+    "trialAvailable": true,
+    "trialUsed": true
+  },
+  {
+    "email": "thothmind298@gmail.com",
+    "nickname": "User",
+    "subscribed": false,
+    "trialUsed": true
+  }
+]
