@@ -22,5 +22,126 @@
     "nickname": "User",
     "subscribed": false,
     "trialUsed": true
+  },
+  {
+    "email": "ababi24@freeuni.edu.ge",
+    "nickname": "User",
+    "trialUsed": false,
+    "subscribed": false
+  },
+  {
+    "email": "ababi@freeuni.edu.ge",
+    "nickname": "User",
+    "trialUsed": false,
+    "subscribed": false
+  },
+  {
+    "email": "ababi24@freeuni.edu.com",
+    "nickname": "User",
+    "trialUsed": false,
+    "subscribed": false
+  },
+  {
+    "email": "ababi24@gmail.com",
+    "nickname": "User",
+    "trialUsed": false,
+    "subscribed": false
+  },
+  {
+    "email": "zmurd@freeuni.edu.ge",
+    "nickname": "User",
+    "trialUsed": false,
+    "subscribed": false
+  },
+  {
+    "email": "atobabilodze1234@gmail.com",
+    "nickname": "ato",
+    "passwordHash": "$2b$10$tLKMId5Tz78NlbTKCjm7u.1FsDdn.spPbQzMKXivPBWRm5mpRVdHe",
+    "trialUsed": false,
+    "subscribed": false
+  },
+  {
+    "email": "atobabilodze@gmail.com",
+    "nickname": "ato",
+    "passwordHash": "$2b$10$l1.ENz6.flPRpwSoMKgJkOuXeTq3BXCD00Dad6.mukNszXCLakJva",
+    "trialUsed": false,
+    "subscribed": false
+  },
+  {
+    "email": "babilodzeato@gmail.com",
+    "nickname": "aa",
+    "passwordHash": "$2b$10$nizLyJ.Iig1eL0gIjuaavOfCVRhZvlnGoaSdFYMEdDKh7PFws1Lta",
+    "trialUsed": false,
+    "subscribed": false
+  },
+  {
+    "email": "s.gvinepadze@freeuni.edu.ge",
+    "nickname": "shotameto",
+    "passwordHash": "$2b$10$ZaEkpiDOjEsY9DuLaMZv4u5s4DN0h3iJstu5n5leRDf4Da7hJJHS6",
+    "trialUsed": false,
+    "subscribed": false
+  },
+  {
+    "email": "babilodzeato1@gmail.com",
+    "nickname": "ato",
+    "passwordHash": "$2b$10$aEBvrBlCL/9IySPXJSLsCOotYOiPs92UabqSjZ0rpr2vdHqeIfk.G",
+    "trialUsed": false,
+    "subscribed": false
+  },
+  {
+    "email": "dfale@freeuni.edu.ge",
+    "nickname": "shavyverashvili",
+    "passwordHash": "$2b$10$2VbQctLfJWJmHJB3l3ma4.IBlMieeiPsPSl.2vMXcWXsiRRETVcEK",
+    "trialUsed": false,
+    "subscribed": false
+  },
+  {
+    "email": "zuka@gmail.com",
+    "nickname": "awev",
+    "passwordHash": "$2b$10$XRy9V6C9YqnwJG0GC01m7OfjzCd.OePTPNe2o/kfxR2B.DGxut3qq",
+    "trialUsed": false,
+    "subscribed": false
+  },
+  {
+    "email": "zukam@gmail.com",
+    "nickname": "zukagamer",
+    "passwordHash": "$2b$10$1MqgN8mfHM371p/MPmpwu.HndxHwPWbsXtA8jGeW2g4ohU3pYNjYG",
+    "trialUsed": false,
+    "subscribed": false
+  },
+  {
+    "email": "zukaaewrgraem@gmail.com",
+    "nickname": "zukagamer",
+    "passwordHash": "$2b$10$4mca0KW6t0qtkcUkYtKsQ.BDxA8eaEwLL.ZrVQLzsVMgDcclG64j6",
+    "trialUsed": false,
+    "subscribed": false
+  },
+  {
+    "email": "z@gmail.com",
+    "nickname": "arv",
+    "passwordHash": "$2b$10$dDbECG3F7qD6UMmIrxzNMeNIkUc9fev5q2fYEhx7d4G/unIiBulmG",
+    "trialUsed": false,
+    "subscribed": false
+  },
+  {
+    "email": "data@gmail.com",
+    "nickname": "areb",
+    "passwordHash": "$2b$10$9Wmxy6cPiWIMPEott8yBM.RqayXRbrgC.7Xsxoq0RqCzEJ6hO4CBm",
+    "trialUsed": false,
+    "subscribed": false
+  },
+  {
+    "email": "mgulk2024@agruni.edu.ge",
+    "nickname": "maro",
+    "passwordHash": "$2b$10$swCPvw2io/FA4H6tinOx.e1zro2nYkR07hRc.e9nhCsHMmMA1q8Ee",
+    "trialUsed": false,
+    "subscribed": false
+  },
+  {
+    "email": "ftutf@gmail.com",
+    "nickname": "aerv",
+    "passwordHash": "$2b$10$KX3C2brIJCa.1izCUV1AEeV/x5C45oPVrxEsiAk1Ze0Skw51JjpHS",
+    "trialUsed": false,
+    "subscribed": false
   }
 ]

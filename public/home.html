@@ -11,55 +11,123 @@
       margin: 0;
       background: #fafafa;
       color: #222;
+      overflow-x: hidden;
     }
+
     nav {
       position: fixed;
       top: 0; left: 0;
       width: 100%;
       background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 12px 40px;
       z-index: 100;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
     }
+    nav:hover { background: rgba(255,255,255,1); box-shadow: 0 4px 18px rgba(0,0,0,0.15); }
     .nav-logo {
-      font-size: 1.8rem; font-weight: 900; cursor: pointer;
-      background: linear-gradient(90deg, #facc15, #22c55e);
+      font-size: 1.9rem; font-weight: 900; cursor: pointer;
+      background: linear-gradient(90deg, #facc15, #22c55e, #3b82f6);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      transition: transform 0.2s ease;
     }
+    .nav-logo:hover { transform: scale(1.08); }
     .nav-buttons { display: flex; gap: 12px; margin-right: 60px; }
     .nav-btn {
-      padding: 10px 20px; border-radius: 10px; border: none;
+      padding: 10px 22px; border-radius: 12px; border: none;
       background: linear-gradient(90deg, #22c55e, #eab308);
       color: white; font-weight: bold; cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
     }
-    .nav-btn:hover { transform: scale(1.05); box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
+    .nav-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      background: linear-gradient(90deg, #16a34a, #f59e0b);
+    }
+
     .hero {
-      min-height: 60vh; display:flex; align-items:center; justify-content:center;
-      text-align:center; background: linear-gradient(135deg, #facc15 0%, #22c55e 100%);
-      padding-top:70px; position: relative; color: white;
+      position: relative;
+      min-height: 65vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding-top:80px;
+      overflow: hidden;
+      color: white;
     }
-    .logo-img { width: 140px; height: auto; margin-bottom: 15px; }
+
+    .hero img.hero-slide {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+      z-index: -2;
+    }
+    .hero img.hero-slide.active { opacity: 1; }
+
+    .hero-content { position: relative; z-index: 1; }
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 900;
+      margin: 10px 0;
+      color: #2563eb;
+    }
+    .hero p {
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: #39FF14;
+      text-shadow: 0 0 6px #000000, 0 0 12px #000000;
+      letter-spacing: 0.3px;
+      margin-top: 10px;
+      line-height: 1.6;
+      font-style: italic;
+      transition: transform 0.4s ease, text-shadow 0.4s ease;
+    }
+    .hero p:hover {
+      transform: scale(1.03);
+      text-shadow: 0 0 10px #000000, 0 0 16px #000000;
+    }
+
     .features {
-      display:flex; justify-content:center; gap:20px; padding:40px 20px;
+      display:flex; justify-content:center; gap:24px; padding:50px 20px;
       background:#fff; color:#222;
       flex-wrap: wrap;
     }
     .feature {
-      background: #fefce8; padding:20px; border-radius:12px; max-width:280px;
-      box-shadow:0 6px 15px rgba(0,0,0,0.08);
+      background: #fefce8; padding:22px; border-radius:16px; max-width:280px;
+      box-shadow:0 6px 20px rgba(0,0,0,0.08);
       flex: 1 1 260px;
+      transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      position: relative;
     }
-    .feature h3 { margin-bottom: 12px; font-size: 1.2rem; }
-    .feature p { font-size: 0.95rem; line-height: 1.5; }
+    .feature::before {
+      content:"";
+      position:absolute; top:0; left:0; width:100%; height:100%;
+      border-radius:16px;
+      background: linear-gradient(135deg, #fde68a, #34d399, #60a5fa);
+      opacity:0; transition: opacity 0.35s ease;
+      z-index:0;
+    }
+    .feature:hover::before { opacity:0.15; }
+    .feature:hover { transform: translateY(-8px); box-shadow: 0 14px 28px rgba(0,0,0,0.18); }
+    .feature h3, .feature p { position: relative; z-index:1; }
+    .feature h3 { margin-bottom: 12px; font-size: 1.3rem; }
+    .feature p { font-size: 0.96rem; line-height: 1.6; }
+
     footer {
       background: #f4f4f4; color: #444; text-align: center;
-      padding: 20px; font-size: 0.9rem;
+      padding: 22px; font-size: 0.95rem;
+      border-top: 1px solid #e5e7eb;
     }
 
     /* MODALS */
@@ -69,51 +137,57 @@
       z-index: 100;
       left: 0; top: 0;
       width: 100%; height: 100%;
-      background-color: rgba(0, 0, 0, 0.6);
+      background-color: rgba(0, 0, 0, 0.65);
       justify-content: center;
       align-items: center;
       padding: 20px;
+      backdrop-filter: blur(2px);
     }
     .modal-content {
       background: #fff;
-      padding: 30px;
-      border-radius: 14px;
-      box-shadow: 0 0 25px rgba(0,0,0,0.3);
-      width: 100%; max-width: 420px;
+      padding: 34px;
+      border-radius: 16px;
+      box-shadow: 0 0 28px rgba(0,0,0,0.35);
+      width: 100%; max-width: 440px;
       color: #222;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
       position: relative;
+      animation: modalFade 0.4s ease;
     }
+    @keyframes modalFade { 0% { transform: scale(0.9); opacity: 0; } 100% { transform: scale(1); opacity:1; } }
     .modal-content input {
       width: 85%;
-      padding: 12px;
-      margin: 8px 0;
-      border-radius: 8px;
+      padding: 14px;
+      margin: 10px 0;
+      border-radius: 10px;
       border: 1px solid #ccc;
       font-size: 1rem;
       text-align: left;
+      transition: border 0.25s ease, box-shadow 0.25s ease;
     }
+    .modal-content input:focus { border-color: #22c55e; box-shadow: 0 0 10px rgba(34,197,94,0.3); outline: none; }
     .modal-content button {
-      margin-top: 12px;
+      margin-top: 14px;
       background: linear-gradient(90deg, #22c55e, #eab308);
       border: none;
-      padding: 12px 20px;
-      border-radius: 10px;
+      padding: 14px 24px;
+      border-radius: 12px;
       color: white;
       font-weight: bold;
       cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
     }
+    .modal-content button:hover { transform: scale(1.04); box-shadow: 0 6px 20px rgba(0,0,0,0.25); }
     .close-btn {
-      position: absolute;
-      top: 12px;
-      right: 14px;
-      font-size: 1.3rem;
-      color: #666;
-      cursor: pointer;
+      position: absolute; top: 12px; right: 14px; font-size: 1.4rem;
+      color: #666; cursor: pointer; transition: color 0.2s ease;
     }
+    .close-btn:hover { color: #22c55e; }
+    .logo-img { width: 150px; height: auto; margin-bottom: 18px; animation: bounce 1.2s infinite alternate; }
+    @keyframes bounce { 0% { transform: translateY(0); } 100% { transform: translateY(-8px); } }
   </style>
 </head>
 <body>
@@ -128,7 +202,11 @@
 </nav>
 
 <section class="hero">
-  <div>
+  <img src="rotate1.jpg" class="hero-slide active">
+  <img src="rotate2.jpg" class="hero-slide">
+  <img src="rotate3.jpg" class="hero-slide">
+
+  <div class="hero-content">
     <img src="thothmind-icon.png" alt="logo" class="logo-img">
     <h1>Ask. Learn. Grow.</h1>
     <p>Instant tutoring & AI-powered learning — made for curious minds.</p>
@@ -150,34 +228,35 @@
   </div>
 </section>
 
-<!-- Sign Up Modal -->
+<!-- Modals -->
 <div id="signupModal" class="modal">
   <div class="modal-content">
     <span class="close-btn" onclick="closeModal('signup')">&times;</span>
     <h2>Create Account</h2>
     <input type="email" id="signupEmail" placeholder="Enter your email" required>
     <input type="text" id="signupNick" placeholder="Choose a nickname" required>
+    <input type="password" id="signupPass" placeholder="Enter a password" required>
     <button onclick="registerUser()">Sign Up</button>
   </div>
 </div>
 
-<!-- Sign In Modal -->
 <div id="signinModal" class="modal">
   <div class="modal-content">
     <span class="close-btn" onclick="closeModal('signin')">&times;</span>
     <h2>Welcome Back</h2>
     <input type="email" id="signinEmail" placeholder="Enter your email" required>
+    <input type="password" id="signinPass" placeholder="Enter your password" required>
     <button onclick="loginUser()">Sign In</button>
   </div>
 </div>
 
-<!-- Free Trial Modal -->
 <div id="trialModal" class="modal">
   <div class="modal-content">
     <span class="close-btn" onclick="closeModal('trial')">&times;</span>
     <h2>Start Your Free Trial</h2>
     <input type="email" id="trialEmail" placeholder="Enter your email" required>
     <input type="text" id="trialNick" placeholder="Enter your nickname" required>
+    <input type="password" id="trialPass" placeholder="Choose a password" required>
     <button onclick="startTrial()">Start Free 10-Minute Session</button>
   </div>
 </div>
@@ -187,83 +266,92 @@
 </footer>
 
 <script>
-  function openModal(type) { document.getElementById(type+'Modal').style.display='flex'; }
-  function closeModal(type) { document.getElementById(type+'Modal').style.display='none'; }
-  window.onclick = function(e){ if(e.target.classList.contains('modal')) e.target.style.display='none'; }
+  function openModal(type){ document.getElementById(type+'Modal').style.display='flex'; }
+  function closeModal(type){ document.getElementById(type+'Modal').style.display='none'; }
+  window.onclick = e => { if(e.target.classList.contains('modal')) e.target.style.display='none'; }
 
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/i;
-  function setCurrentUser(email, nickname) {
-    localStorage.setItem('userEmail', email);
-    localStorage.setItem('nickname', nickname);
+  const emailRegex=/^[^\s@]+@[^\s@]+\.[^\s@]+$/i;
+  function setCurrentUser(email,nickname){
+    localStorage.setItem('userEmail',email);
+    localStorage.setItem('nickname',nickname);
   }
 
-  async function registerUser() {
-    const email = document.getElementById('signupEmail').value.trim().toLowerCase();
-    const nickname = document.getElementById('signupNick').value.trim();
-    if(!email || !nickname){ alert('Fill all fields'); return; }
+  async function registerUser(){
+    const email=document.getElementById('signupEmail').value.trim();
+    const nick=document.getElementById('signupNick').value.trim();
+    const pass=document.getElementById('signupPass').value.trim();
     if(!emailRegex.test(email)){ alert('Invalid email'); return; }
-
-    try {
-      const res = await fetch('/register', {
-        method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({ email, nickname })
+    if(!nick||!pass){ alert('Fill all fields'); return; }
+    try{
+      const res=await fetch('/register',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({email,nickname:nick,password:pass})
       });
-      const data = await res.json();
-      if (res.ok) {
-        setCurrentUser(email, nickname);
-        alert(`Welcome, ${nickname}! Registration successful.`);
-        window.location.href='index.html';
-      } else alert(data.message || 'Registration failed.');
-    } catch (err) {
-      alert('Server error. Please try again later.');
-      console.error(err);
-    }
+      const json=await res.json();
+      if(res.ok){ setCurrentUser(email,nick); closeModal('signup'); window.location.href='index.html'; }
+      else alert('⚠️ '+json.message);
+    }catch(err){ alert('Network error: '+err.message); }
   }
 
-  async function loginUser() {
-    const email = document.getElementById('signinEmail').value.trim().toLowerCase();
-    if(!email){ alert('Enter email'); return; }
+  async function loginUser(){
+    const email=document.getElementById('signinEmail').value.trim();
+    const pass=document.getElementById('signinPass').value.trim();
     if(!emailRegex.test(email)){ alert('Invalid email'); return; }
-
-    try {
-      const res = await fetch('/login', {
-        method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({ email })
+    if(!pass){ alert('Enter password'); return; }
+    try{
+      const res=await fetch('/login',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({email,password:pass})
       });
-      const data = await res.json();
-      if (res.ok && data.nickname) {
-        setCurrentUser(email, data.nickname);
-        alert(`Welcome back, ${data.nickname}!`);
-        window.location.href='index.html';
-      } else alert(data.message || 'Login failed.');
-    } catch (err) {
-      alert('Server error. Please try again later.');
-      console.error(err);
-    }
+      const json=await res.json();
+      if(res.ok){ setCurrentUser(email,json.nickname); closeModal('signin'); window.location.href='index.html'; }
+      else alert('⚠️ '+json.message);
+    }catch(err){ alert('Network error: '+err.message); }
   }
 
-  async function startTrial() {
-    const email = document.getElementById('trialEmail').value.trim().toLowerCase();
-    const nickname = document.getElementById('trialNick').value.trim();
-    if(!email || !nickname){ alert('Please fill all fields'); return; }
-    if(!emailRegex.test(email)){ alert('Invalid email format'); return; }
-
-    try {
-      const res = await fetch('/trial', {
-        method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({ email, nickname })
+  async function startTrial(){
+    const email=document.getElementById('trialEmail').value.trim();
+    const nick=document.getElementById('trialNick').value.trim();
+    const pass=document.getElementById('trialPass').value.trim();
+    if(!emailRegex.test(email)){ alert('Invalid email'); return; }
+    if(!nick||!pass){ alert('Fill all fields'); return; }
+    try{
+      const res=await fetch('/trial',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({email,nickname:nick})
       });
-      const data = await res.json();
-      if (res.ok) {
-        setCurrentUser(email, nickname);
-        alert(`Welcome, ${nickname}! Your 10-minute free session has started.`);
-        window.location.href='index.html';
-      } else alert(data.message || 'Trial activation failed.');
-    } catch (err) {
-      alert('Server error. Please try again later.');
-      console.error(err);
-    }
+      const json=await res.json();
+      if(res.ok){ setCurrentUser(email,json.nickname); closeModal('trial'); window.location.href='index.html'; }
+      else alert('⚠️ '+json.message);
+    }catch(err){ alert('Network error: '+err.message); }
   }
+
+  const slides=document.querySelectorAll('.hero-slide'); let current=0;
+  setInterval(()=>{ slides[current].classList.remove('active'); current=(current+1)%slides.length; slides[current].classList.add('active'); },5000);
+
+  // ===== GLOBAL ENTER KEY HANDLER FOR ALL MODALS =====
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){
+      // Check which modal is open and call the appropriate function
+      const signinModal = document.getElementById('signinModal');
+      const signupModal = document.getElementById('signupModal');
+      const trialModal = document.getElementById('trialModal');
+      
+      if(signinModal.style.display === 'flex'){
+        e.preventDefault();
+        loginUser();
+      } else if(signupModal.style.display === 'flex'){
+        e.preventDefault();
+        registerUser();
+      } else if(trialModal.style.display === 'flex'){
+        e.preventDefault();
+        startTrial();
+      }
+    }
+  });
 </script>
 
 </body>

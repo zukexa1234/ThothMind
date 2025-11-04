@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ThothMind Tutorials</title>
+  <style>
+    /* Reset & base */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #121212;
+      color: #00FF7F; /* green text for main content */
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: #006400; /* dark green background */
+      color: #FFD700; /* golden text */
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom-left-radius: 15px;
+      border-bottom-right-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.7);
+    }
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    }
+    header p {
+      font-size: 1.2rem;
+    }
+
+    /* Main container */
+    main {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #00FF7F; /* green heading */
+      margin-bottom: 30px;
+      font-size: 2rem;
+      text-shadow: 0 0 5px #00FF7F;
+    }
+
+    /* Tutorial cards grid */
+    .tutorial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .tutorial-card {
+      background: #1f1f1f;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.7);
+      transition: transform 0.3s, box-shadow 0.3s;
+      color: #00FF7F; /* green text */
+    }
+    .tutorial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,255,127,0.7); /* green glow on hover */
+    }
+    .tutorial-card img {
+      border-radius: 8px;
+      max-width: 100%;
+      margin-bottom: 15px;
+    }
+    .tutorial-card a {
+      text-decoration: none;
+      color: #00FF7F; /* green links */
+      font-weight: bold;
+      display: block;
+      font-size: 1.1rem;
+      margin-top: 10px;
+      transition: color 0.3s, text-shadow 0.3s;
+    }
+    .tutorial-card a:hover {
+      color: #00FF7F;
+      text-shadow: 0 0 8px #00FF7F; /* neon effect */
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: #00FF7F; /* green footer text */
+      margin-top: 50px;
+      border-top: 1px solid #333;
+    }
+
+    /* Responsive tweaks */
+    @media(max-width: 500px) {
+      header h1 { font-size: 2rem; }
+      header p { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ThothMind Tutorials</h1>
+    <p>Interactive learning guides — dark mode edition!</p>
+  </header>
+
+  <main>
+    <h2>Available Tutorials</h2>
+    <div class="tutorial-grid">
+      <div class="tutorial-card">
+        <img src="https://via.placeholder.com/150/FFD700/1a1a1a?text=Math" alt="Math Basics">
+        <a href="#">Math Basics: Addition & Subtraction</a>
+      </div>
+      <div class="tutorial-card">
+        <img src="https://via.placeholder.com/150/FFC107/1a1a1a?text=Fractions" alt="Fractions">
+        <a href="#">Understanding Fractions</a>
+      </div>
+      <div class="tutorial-card">
+        <img src="https://via.placeholder.com/150/FFD700/1a1a1a?text=Algebra" alt="Algebra">
+        <a href="#">Introduction to Algebra</a>
+      </div>
+      <div class="tutorial-card">
+        <img src="https://via.placeholder.com/150/FFC107/1a1a1a?text=Science" alt="Photosynthesis">
+        <a href="#">Photosynthesis Explained</a>
+      </div>
+      <div class="tutorial-card">
+        <img src="https://via.placeholder.com/150/FFD700/1a1a1a?text=Programming" alt="Programming">
+        <a href="#">Basic Programming Concepts</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 ThothMind. All rights reserved.
+  </footer>
+</body>
+</html>

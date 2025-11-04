@@ -171,6 +171,7 @@ const input = document.getElementById('ai-input');
 const sendBtn = document.getElementById('ai-send');
 const clearBtn = document.getElementById('clear-chat');
 
+// Add message and optionally save to localStorage
 function addMessage(kind, text, save = true){
   const d = document.createElement('div');
   d.className = 'msg ' + kind;
@@ -178,7 +179,6 @@ function addMessage(kind, text, save = true){
   chatBox.appendChild(d);
   chatBox.scrollTop = chatBox.scrollHeight;
 
-  // Save to localStorage
   if (save) {
     const history = JSON.parse(localStorage.getItem('chatHistory') || '[]');
     history.push({ kind, text });
@@ -186,7 +186,7 @@ function addMessage(kind, text, save = true){
   }
 }
 
-// Load messages on startup
+// Load previous chat messages
 function loadChatHistory() {
   const history = JSON.parse(localStorage.getItem('chatHistory') || '[]');
   if (history.length === 0) {
@@ -225,19 +225,19 @@ async function sendMessage(){
   }
 }
 
-// Clear chat history
+// Clear chat manually
 function clearChat() {
   localStorage.removeItem('chatHistory');
   chatBox.innerHTML = '';
   addMessage('ai','🧹 Chat cleared! Start fresh anytime.', false);
 }
 
-// Events
+// Event listeners
 sendBtn.addEventListener('click', sendMessage);
 input.addEventListener('keydown', e => { if(e.key==='Enter') sendMessage(); });
 clearBtn.addEventListener('click', clearChat);
 
-// Load previous messages
+// Load chat on page load
 loadChatHistory();
 </script>
 </body>

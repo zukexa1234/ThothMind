@@ -6,188 +6,244 @@
 <title>ThothMind — Tutoring Dashboard</title>
 <link rel="icon" type="image/png" href="thothmind-icon.png">
 <style>
-  /* ===== RESET ===== */
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+/* ===== RESET ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
 
-  body.chat-body {
-    font-family: 'Segoe UI', sans-serif;
-    height: 100vh;
-    display: flex;
-    overflow: hidden;
-    background: #f0f2f5;
-  }
+body.chat-body {
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
+  background: #1f2937;
+  color: #f9fafb;
+}
 
-  /* ===== SIDEBAR ===== */
-  .sidebar {
-    position: fixed;
-    left: 0; top: 0;
-    width: 260px;
-    height: 100%;
-    background: linear-gradient(180deg, #22c55e, #16a34a);
-    color: white;
-    display: flex;
-    flex-direction: column;
-    padding: 30px 15px;
-    box-shadow: 4px 0 20px rgba(0,0,0,0.15);
-  }
+/* ===== SIDEBAR ===== */
+.sidebar {
+  position: fixed;
+  left: 0; top: 0;
+  width: 260px;
+  height: 100%;
+  background: linear-gradient(180deg,#111827,#1f2937);
+  color: #f9fafb;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 15px;
+  box-shadow: 5px 0 20px rgba(0,0,0,0.5);
+  border-right: 1px solid #374151;
+  transition: all 0.3s;
+}
 
-  .sidebar .logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 22px;
-    font-weight: 700;
-    margin-bottom: 40px;
-  }
+.sidebar:hover { transform: scale(1.02); }
 
-  .sidebar-logo { width: 36px; height: 36px; border-radius: 8px; }
+.sidebar .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  cursor: pointer;
+}
+.sidebar-logo { width: 36px; height: 36px; border-radius: 12px; filter: drop-shadow(0 0 5px #22c55e); }
 
-  .subjects-section h3 {
-    font-size: 16px;
-    margin-bottom: 12px;
-    border-bottom: 1px solid rgba(255,255,255,0.3);
-    padding-bottom: 6px;
-  }
+.subjects-section h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  padding-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
 
-  .subjects-list { list-style: none; padding: 0; }
-  .subjects-list li {
-    padding: 10px 12px;
-    margin-bottom: 8px;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: 0.2s;
-    background: rgba(255,255,255,0.1);
-  }
-  .subjects-list li:hover { background: rgba(255,255,255,0.2); transform: translateX(4px); }
-  .subjects-list li.active { background: white; color: #16a34a; font-weight: 600; }
+.subjects-list li {
+  padding: 12px 15px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  cursor: pointer;
+  background: rgba(255,255,255,0.05);
+  transition: all 0.3s;
+}
+.subjects-list li:hover {
+  background: #22c55e20;
+  transform: translateX(6px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+.subjects-list li.active {
+  background: #22c55e;
+  color: #111827;
+  font-weight: 600;
+  box-shadow: 0 6px 20px #22c55e80;
+}
 
-  .menu ul { list-style: none; padding: 0; margin-top: 30px; }
-  .menu li {
-    padding: 12px 15px;
-    border-radius: 10px;
-    margin-bottom: 10px;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .menu li:hover { background: rgba(255,255,255,0.2); }
-  .menu li.active { background: white; color: #16a34a; font-weight: 600; }
+.menu ul { list-style: none; padding: 0; margin-top: 30px; }
+.menu li {
+  padding: 12px 15px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+  background: rgba(255,255,255,0.05);
+}
+.menu li:hover { background: #22c55e20; transform: translateX(5px); box-shadow: 0 4px 18px #22c55e80; }
+.menu li.active { background: #22c55e; color: #111827; font-weight: 600; box-shadow: 0 6px 20px #22c55e80; }
 
-  /* ===== CHAT CONTAINER ===== */
-  main.chat-container {
-    flex: 1;
-    margin-left: 260px;
-    display: flex;
-    flex-direction: column;
-    height: 100vh;
-    background: #f6f8fb;
-    position: relative;
-  }
+/* ===== CHAT CONTAINER ===== */
+main.chat-container {
+  flex: 1;
+  margin-left: 260px;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: linear-gradient(160deg,#111827,#1f2937);
+  position: relative;
+  padding-top: 20px;
+}
 
-  /* ===== PROFILE DROPDOWN ===== */
-  .profile-menu {
-    position: absolute;
-    top: 20px; right: 20px;
-    z-index: 10;
-  }
-  .profile-avatar {
-    width: 50px; height: 50px;
-    border-radius: 50%;
-    cursor: pointer;
-    border: 2px solid #ddd;
-    transition: transform 0.2s;
-  }
-  .profile-avatar:hover { transform: scale(1.05); }
+/* ===== PROFILE DROPDOWN ===== */
+.profile-menu { position: absolute; top: 20px; right: 20px; z-index: 10; display: flex; align-items: center; gap: 10px; }
+.profile-avatar-wrapper { position: relative; width: 50px; height: 50px; }
+.profile-avatar {
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid #22c55e;
+  box-shadow: 0 4px 12px #22c55e60;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.profile-avatar:hover { transform: scale(1.1); box-shadow: 0 6px 18px #22c55e80; }
 
-  .dropdown {
-    display: none;
-    position: absolute;
-    top: 60px; right: 0;
-    width: 240px;
-    background: white;
-    border-radius: 16px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-    padding: 20px;
-    animation: fadeIn 0.25s ease;
-  }
-  .dropdown.active { display: block; }
-  .dropdown h3 { font-size: 17px; margin-bottom: 5px; color: #222; }
-  .dropdown p { font-size: 13px; margin-bottom: 12px; color: #555; }
+.status-indicator {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 14px;
+  height: 14px;
+  background: #22c55e;
+  border: 2px solid #1f2937;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #22c55e;
+  animation: pulse 2s infinite;
+}
 
-  .profile-buttons { display: flex; justify-content: center; gap: 8px; }
-  .btn { padding: 6px 12px; border-radius: 8px; border: none; font-size: 12px; cursor: pointer; transition: 0.2s; }
-  .btn:hover { opacity: 0.9; }
-  .btn.danger { background: #dc3545; color: white; }
-  .btn.primary { background: #16a34a; color: white; }
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 8px #22c55e; }
+  50% { box-shadow: 0 0 16px #22c55e, 0 0 24px #22c55e80; }
+}
 
-  @keyframes fadeIn { from {opacity:0; transform:translateY(-10px);} to {opacity:1; transform:translateY(0);} }
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 60px; right: 0;
+  width: 260px;
+  background: #111827;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.7);
+  padding: 20px;
+  animation: fadeIn 0.3s ease;
+}
+.dropdown.active { display: block; }
+.dropdown h3 { font-size: 17px; margin-bottom: 5px; color: #22c55e; }
+.dropdown p { font-size: 13px; margin-bottom: 12px; color: #d1d5db; }
 
-  /* ===== CHAT WINDOW ===== */
-  .chat-window {
-    flex: 1;
-    padding: 20px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
+.profile-buttons { display: flex; justify-content: center; gap: 8px; }
+.btn { padding: 6px 12px; border-radius: 12px; border: none; font-size: 12px; cursor: pointer; transition: 0.3s; }
+.btn:hover { opacity: 0.95; transform: scale(1.05); }
+.btn.danger { background: #dc2626; color: white; box-shadow: 0 4px 12px #dc262680; }
+.btn.primary { background: #16a34a; color: white; box-shadow: 0 4px 12px #16a34a80; }
 
-  .msg {
-    max-width: 70%;
-    padding: 14px 20px;
-    border-radius: 20px;
-    line-height: 1.5;
-    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
-    position: relative;
-    animation: popIn 0.25s ease;
-  }
-  .msg.you {
-    background: linear-gradient(120deg,#22c55e,#16a34a);
-    color: white;
-    align-self: flex-end;
-    border-bottom-right-radius: 6px;
-  }
-  .msg.system {
-    background: linear-gradient(120deg,#facc15,#fde047);
-    color: #78350f;
-    align-self: flex-start;
-    border-bottom-left-radius: 6px;
-  }
+/* ===== GOLDEN LOGOUT BUTTON ===== */
+.logout-btn {
+  background: linear-gradient(90deg,#FFD700,#FFC107);
+  color: #111827;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 8px 14px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px #FFD70060;
+  transition: 0.3s;
+}
+.logout-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 18px #FFD70080;
+}
 
-  @keyframes popIn { from {opacity:0; transform:scale(0.95);} to {opacity:1; transform:scale(1);} }
+/* ===== CHAT WINDOW ===== */
+.chat-window {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scrollbar-width: thin;
+  scrollbar-color: #22c55e40 transparent;
+}
+.chat-window::-webkit-scrollbar { width: 8px; }
+.chat-window::-webkit-scrollbar-thumb { background: #22c55e50; border-radius: 8px; }
 
-  /* ===== INPUT BAR ===== */
-  .chat-bar {
-    display: flex;
-    padding: 18px;
-    gap: 12px;
-    background: rgba(255,255,255,0.85);
-    backdrop-filter: blur(8px);
-    border-top: 1px solid #ddd;
-  }
+.msg {
+  max-width: 70%;
+  padding: 14px 20px;
+  border-radius: 20px;
+  line-height: 1.5;
+  position: relative;
+  animation: popIn 0.3s ease;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  transition: all 0.3s;
+}
+.msg.you {
+  background: linear-gradient(135deg,#22c55e,#16a34a);
+  color: white;
+  align-self: flex-end;
+  border-bottom-right-radius: 6px;
+}
+.msg.system {
+  background: linear-gradient(135deg,#facc15,#fcd34d);
+  color: #78350f;
+  align-self: flex-start;
+  border-bottom-left-radius: 6px;
+}
 
-  .chat-bar input {
-    flex: 1;
-    padding: 14px 20px;
-    border-radius: 999px;
-    border: 2px solid #84cc16;
-    outline: none;
-    font-size: 16px;
-  }
-  .chat-bar input:focus {
-    border-color: #facc15;
-    box-shadow: 0 0 12px rgba(250,204,21,0.3);
-  }
-  .chat-bar button {
-    padding: 14px 28px;
-    border-radius: 999px;
-    border: none;
-    background: linear-gradient(90deg,#22c55e,#16a34a);
-    color: white;
-    font-weight: 600;
-    cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-  .chat-bar button:hover { transform: translateY(-2px); box-shadow:0 4px 14px rgba(0,0,0,0.2);}
+.msg:hover { transform: scale(1.02); box-shadow: 0 12px 28px rgba(0,0,0,0.4); }
+
+@keyframes popIn { from {opacity:0; transform:scale(0.95);} to {opacity:1; transform:scale(1);} }
+
+/* ===== INPUT BAR ===== */
+.chat-bar {
+  display: flex;
+  padding: 18px;
+  gap: 12px;
+  background: rgba(17,24,39,0.95);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid #374151;
+}
+
+.chat-bar input {
+  flex: 1;
+  padding: 14px 20px;
+  border-radius: 999px;
+  border: 2px solid #22c55e;
+  outline: none;
+  font-size: 16px;
+  background: #1f2937;
+  color: #f9fafb;
+}
+.chat-bar input:focus {
+  border-color: #facc15;
+  box-shadow: 0 0 12px #facc2080;
+}
+.chat-bar button {
+  padding: 14px 28px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(90deg,#22c55e,#16a34a);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.chat-bar button:hover { transform: translateY(-2px); box-shadow:0 6px 20px #22c55e80;}
 </style>
 </head>
 <body class="chat-body">
@@ -212,10 +268,22 @@
 
   <nav class="menu">
     <ul>
-      <li class="active">💬 Chat</li>
-      <li onclick="window.location.href='tutors.html'">📚 Tutors</li>
-      <li onclick="window.location.href='ai.html'">🤖 ThothMind AI</li>
-      <li onclick="window.location.href='settings.html'">⚙️ Settings</li>
+      <li class="active">
+        <img src="chat.jpg" alt="Chat" style="width:22px; height:22px; vertical-align:middle; margin-right:8px; border-radius:4px;">
+        Chat
+      </li>
+      <li onclick="window.location.href='tutors.html'">
+        <img src="tutor.jpg" alt="Tutors" style="width:22px; height:22px; vertical-align:middle; margin-right:8px; border-radius:4px;">
+        Tutors
+      </li>
+      <li onclick="window.location.href='ai.html'">
+        <img src="ai.jpg" alt="AI" style="width:22px; height:22px; vertical-align:middle; margin-right:8px; border-radius:4px;">
+        ThothMind AI
+      </li>
+      <li>
+        <img src="settings.jpg" alt="Settings" style="width:22px; height:22px; vertical-align:middle; margin-right:8px; border-radius:4px;">
+        Settings
+      </li>
     </ul>
   </nav>
 </aside>
@@ -224,7 +292,11 @@
 <main class="chat-container">
 
   <div class="profile-menu">
-    <img id="avatarButton" src="default-avatar.png" alt="Profile" class="profile-avatar">
+    <button class="logout-btn" onclick="logoutUser()">Log Out</button>
+    <div class="profile-avatar-wrapper">
+      <img id="avatarButton" src="default.jpg" alt="Profile" class="profile-avatar">
+      <div class="status-indicator"></div>
+    </div>
     <div id="dropdownMenu" class="dropdown">
       <h3 id="profileNickname">Nickname</h3>
       <p id="profileEmail">email@example.com</p>
@@ -245,14 +317,15 @@
 </main>
 
 <script>
-const chat=document.getElementById('chat');
-const input=document.getElementById('input');
-const sendBtn=document.getElementById('send');
+// ===== CHAT LOGIC =====
+const chat = document.getElementById('chat');
+const input = document.getElementById('input');
+const sendBtn = document.getElementById('send');
 
-let userEmail=localStorage.getItem('userEmail');
-let nickname=localStorage.getItem('nickname')||'User';
-const subjects=document.querySelectorAll('.subjects-list li');
-let selectedSubject=localStorage.getItem('selectedSubject')||'General';
+let userEmail = localStorage.getItem('userEmail');
+let nickname = localStorage.getItem('nickname') || 'User';
+const subjects = document.querySelectorAll('.subjects-list li');
+let selectedSubject = localStorage.getItem('selectedSubject') || 'General';
 
 subjects.forEach(li=>{
   if(li.dataset.subject===selectedSubject) li.classList.add('active');
@@ -290,7 +363,7 @@ async function sendQuestion(){
     const json=await res.json();
     const last=chat.querySelectorAll('.msg.system');
     if(last.length) last[last.length-1].remove();
-    if(res.ok&&json.ok) addMessage('system','✅ Sent. You will get an answer soon.');
+    if(res.ok && json.ok) addMessage('system','✅ Sent. You will get an answer soon.');
     else addMessage('system','⚠️ Failed: '+(json.error||'unknown'));
   }catch(err){
     const last=chat.querySelectorAll('.msg.system');
@@ -299,39 +372,71 @@ async function sendQuestion(){
   }
 }
 
-sendBtn.addEventListener('click',sendQuestion);
-input.addEventListener('keydown',e=>{if(e.key==='Enter')sendQuestion();});
+sendBtn.addEventListener('click', sendQuestion);
+input.addEventListener('keydown', e=>{ if(e.key==='Enter') sendQuestion(); });
 
-addMessage('system',`Welcome ${nickname}! You’re in the <b>${selectedSubject}</b> tutoring room — ask your question to get started.`);
+addMessage('system',`Welcome ${nickname}! You're in the <b>${selectedSubject}</b> tutoring room — ask your question to get started.`);
 
-// Profile dropdown
-const avatarBtn=document.getElementById('avatarButton');
-const dropdown=document.getElementById('dropdownMenu');
-const profilePic=avatarBtn;
-const savedPic=localStorage.getItem('profilePic');
-if(savedPic) profilePic.src=savedPic;
+// ===== PROFILE AVATAR LOGIC =====
+const avatarBtn = document.getElementById('avatarButton');
+const dropdown = document.getElementById('dropdownMenu');
+const uploadInput = document.getElementById('uploadPic');
+const changeBtn = document.getElementById('changePicBtn');
+const removeBtn = document.getElementById('removePicBtn');
+const profileKey = 'profilePic_' + userEmail;
 
-avatarBtn.addEventListener('click',()=>{dropdown.classList.toggle('active');});
-const uploadInput=document.getElementById('uploadPic');
-const changeBtn=document.getElementById('changePicBtn');
-changeBtn.addEventListener('click',()=>uploadInput.click());
-uploadInput.addEventListener('change',()=>{
-  const file=uploadInput.files[0];
-  if(!file)return;
-  const reader=new FileReader();
-  reader.onload=()=>{profilePic.src=reader.result; localStorage.setItem('profilePic',reader.result);}
+document.getElementById('profileNickname').textContent = nickname;
+document.getElementById('profileEmail').textContent = userEmail;
+
+avatarBtn.src = localStorage.getItem(profileKey) || 'default.jpg';
+
+avatarBtn.addEventListener('click', ()=> dropdown.classList.toggle('active'));
+changeBtn.addEventListener('click', ()=> uploadInput.click());
+
+uploadInput.addEventListener('change', ()=>{
+  const file = uploadInput.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    avatarBtn.src = reader.result;
+    localStorage.setItem(profileKey, reader.result);
+  };
   reader.readAsDataURL(file);
 });
-document.getElementById('removePicBtn').addEventListener('click',()=>{
-  localStorage.removeItem('profilePic');
-  profilePic.src='default-avatar.png';
+
+removeBtn.addEventListener('click', ()=>{
+  localStorage.removeItem(profileKey);
+  avatarBtn.src = 'default.jpg';
   alert('✅ Profile picture removed!');
 });
-window.addEventListener('click',e=>{
-  if(!dropdown.contains(e.target)&&e.target!==avatarBtn) dropdown.classList.remove('active');
+
+window.addEventListener('click', e=>{
+  if(!dropdown.contains(e.target) && e.target!==avatarBtn) dropdown.classList.remove('active');
 });
-document.getElementById('profileNickname').textContent=nickname;
-document.getElementById('profileEmail').textContent=userEmail;
+
+// ===== LOGOUT FUNCTION =====
+function logoutUser() {
+  fetch('/api/deleteChats', { method: 'POST', body: JSON.stringify({ all: true }), headers: {'Content-Type': 'application/json'} })
+    .finally(() => {
+      localStorage.clear();
+      alert('Logged out successfully!');
+      window.location.href = 'home.html';
+    });
+}
+
+// ===== DELETE CHAT FILES ON EXIT =====
+window.addEventListener('beforeunload', () => {
+  fetch('/api/deleteChats', {
+    method: 'POST',
+    body: JSON.stringify({ all: true }),
+    headers: { 'Content-Type': 'application/json' },
+    keepalive: true // <--- ensures the request is sent even if page closes
+  });
+});
+
+
+window.addEventListener('beforeunload', deleteChatOnExit);
 </script>
+
 </body>
 </html>
